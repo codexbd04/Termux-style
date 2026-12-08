@@ -1,17 +1,15 @@
 #!/data/data/com.termux/files/usr/bin/bash
 
 SUBTITLE="${1:-CODEX BD CYBER SECURITY // SYSTEM ONLINE}"
-BANNER_PATH="$(realpath "$0" 2>/dev/null || echo "$HOME/banner.sh")"
+BANNER_PATH="$HOME/banner.sh"
 MARKER_START="# >>> CODEXBD NETHUNTER BANNER & SHELL START <<<"
 MARKER_END="# <<< CODEXBD NETHUNTER BANNER & SHELL END >>>"
 
-# Colors
 CYAN='\033[1;36m'
 GREEN='\033[1;32m'
 PURPLE='\033[1;35m'
 YELLOW='\033[1;33m'
 RED='\033[1;31m'
-BLUE='\033[1;34m'
 WHITE='\033[1;37m'
 GRAY='\033[0;90m'
 NC='\033[0m'
@@ -26,34 +24,34 @@ LOGO
     printf "${NC}\n"
 }
 
-# When loaded automatically on shell startup, show ONLY the logo so the custom shell appears right below it
 if [ "$1" = "--startup" ]; then
     print_logo_only
     exit 0
 fi
 
-# Permanent Delete Function (Removes both Banner & Custom NetHunter Shell)
 delete_permanent() {
     if [ -f "$HOME/.bashrc" ]; then
         sed -i "/$MARKER_START/,/$MARKER_END/d" "$HOME/.bashrc"
-        sed -i '/# CodexBD Custom Banner Auto-Start/d' "$HOME/.bashrc"
+        sed -i '/banner\.sh/d' "$HOME/.bashrc"
+        sed -i '/CodexBD/d' "$HOME/.bashrc"
+        sed -i '/codexbd/d' "$HOME/.bashrc"
+        sed -i '/CYBER PORTAL/d' "$HOME/.bashrc"
     fi
+    rm -f "$HOME/.hushlogin" "$HOME/banner.sh"
     unset PROMPT_COMMAND
     export PS1='\033[1;32m\u@\h\033[0m:\033[1;34m\w\033[0m\$ '
-    printf "${GREEN}  [✓] Banner and custom shell prompt permanently removed!${NC}\n\n"
+    printf "${GREEN}  [✓] Banner and custom shell permanently removed!${NC}\n\n"
     cd "$HOME" || exit 0
-    return 0
+    exec bash
 }
 
-# Direct delete flag support
 if [ "$1" = "--delete" ] || [ "$1" = "delete" ]; then
     print_logo_only
-    printf "${YELLOW}  Do you want to permanently remove the banner and custom shell? (y/n): ${NC}"
+    printf "${YELLOW}  Permanently remove banner and custom shell? (y/n): ${NC}"
     read -r del_choice
     case "$del_choice" in
         y|Y)
             delete_permanent
-            exit 0
             ;;
         *)
             printf "${RED}  [!] Removal cancelled.${NC}\n\n"
@@ -62,7 +60,6 @@ if [ "$1" = "--delete" ] || [ "$1" = "delete" ]; then
     esac
 fi
 
-# Setup / Remove Interface Display
 print_logo_only
 printf "${YELLOW}  ⚡ %s${NC}\n" "$SUBTITLE"
 printf "${GREEN}  ============================================================${NC}\n"
@@ -76,8 +73,7 @@ printf "${WHITE}  Date & Time  : ${CYAN}%s${NC}\n" "$(date '+%a, %d %b %Y | %I:%
 printf "${GREEN}  ============================================================${NC}\n"
 echo ""
 
-# Interactive Menu
-printf "${CYAN}  [1] Set banner and shell with custom username${NC}\n"
+printf "${CYAN}  [1] Set banner and custom NetHunter shell${NC}\n"
 printf "${RED}  [2] Permanently remove banner and custom shell${NC}\n"
 printf "${GRAY}  [0] Exit${NC}\n"
 printf "${YELLOW}  Choose an option (1/2/0): ${NC}"
@@ -85,12 +81,11 @@ read -r menu_opt
 
 case "$menu_opt" in
     2)
-        printf "${RED}  Are you sure you want to permanently remove the banner and custom shell? (y/n): ${NC}"
+        printf "${RED}  Are you sure you want to permanently remove banner and custom shell? (y/n): ${NC}"
         read -r del_confirm
         case "$del_confirm" in
             y|Y)
                 delete_permanent
-                exit 0
                 ;;
             *)
                 printf "${YELLOW}  [!] Cancelled.${NC}\n\n"
@@ -102,19 +97,22 @@ case "$menu_opt" in
         printf "${GRAY}  [!] Exiting...${NC}\n\n"
         exit 0
         ;;
-    1|*)
+    1)
         printf "${CYAN}  Enter your custom username (leave blank for 'user'): ${NC}"
         read -r custom_user
         [ -z "$custom_user" ] && custom_user="user"
 
-        printf "${YELLOW}  Permanently save this banner and '%s@codexbd' shell? (y/n): ${NC}" "$custom_user"
+        printf "${YELLOW}  Permanently save banner and '%s㉿codexbd' shell? (y/n): ${NC}" "$custom_user"
         read -r save_confirm
 
         case "$save_confirm" in
             y|Y)
+                cp -f "$(realpath "$0" 2>/dev/null || echo "./banner.sh")" "$BANNER_PATH"
+                chmod +x "$BANNER_PATH"
                 touch "$HOME/.bashrc"
+
                 sed -i "/$MARKER_START/,/$MARKER_END/d" "$HOME/.bashrc"
-                sed -i '/# CodexBD Custom Banner Auto-Start/d' "$HOME/.bashrc"
+                sed -i '/banner\.sh/d' "$HOME/.bashrc"
 
                 cat << EOF >> "$HOME/.bashrc"
 
@@ -130,13 +128,17 @@ EOF
                 exec bash
                 ;;
             n|N)
-                printf "${RED}  [!] Not saved. Exiting script...${NC}\n\n"
+                printf "${RED}  [!] Not saved. Exiting...${NC}\n\n"
                 exit 0
                 ;;
             *)
-                printf "${YELLOW}  [!] Invalid input! Please enter 'y' or 'n'.${NC}\n\n"
+                printf "${YELLOW}  [!] Invalid input! Use 'y' or 'n'.${NC}\n\n"
                 exit 1
                 ;;
         esac
+        ;;
+    *)
+        printf "${YELLOW}  [!] Invalid option! Use 1, 2, or 0.${NC}\n\n"
+        exit 1
         ;;
 esac
