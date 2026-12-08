@@ -7,4 +7,4 @@ Stylish custom Termux banner and Kali NetHunter-style shell setup for **Codex BD
 Copy and paste this single command in **Termux** to update packages, install required dependencies, clone the repository, and launch the tool:
 
 ```bash
-pkg update -y && pkg upgrade -y && pkg install git bash figlet toilet ncurses-utils -y && git clone [https://github.com/codexbd04/codexbd-termux-banner.git](https://github.com/codexbd04/codexbd-termux-banner.git) && cd codexbd-termux-banner && chmod +x install.sh banner.sh && bash install.sh
+pkg update -y && pkg upgrade -y && pkg install git bash figlet toilet ncurses-utils -y && git clone https://github.com/codexbd04/codexbd-termux-banner.gi && cd codexbd-termux-banner && chmod +x install.sh banner.sh && bash install.sh
