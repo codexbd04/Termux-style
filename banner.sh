@@ -25,14 +25,14 @@ delete_permanent() {
     fi
     unset PROMPT_COMMAND
     export PS1='\033[1;32m\u@\h\033[0m:\033[1;34m\w\033[0m\$ '
-    printf "${GREEN}  [✓] ব্যানার এবং কাস্টম শেল প্রম্পট পার্মানেন্টলি রিমুভ করা হয়েছে!${NC}\n\n"
+    printf "${GREEN}  [✓] Banner and custom shell prompt permanently removed!${NC}\n\n"
     cd "$HOME" || exit 0
     return 0
 }
 
 # Direct delete flag support
 if [ "$1" = "--delete" ] || [ "$1" = "delete" ]; then
-    printf "${YELLOW}  আপনি কি ব্যানার এবং কাস্টম শেল পার্মানেন্টলি রিমুভ করতে চান? (y/n): ${NC}"
+    printf "${YELLOW}  Do you want to permanently remove the banner and custom shell? (y/n): ${NC}"
     read -r del_choice
     case "$del_choice" in
         y|Y)
@@ -40,7 +40,7 @@ if [ "$1" = "--delete" ] || [ "$1" = "delete" ]; then
             exit 0
             ;;
         *)
-            printf "${RED}  [!] রিমুভ বাতিল করা হয়েছে।${NC}\n\n"
+            printf "${RED}  [!] Removal cancelled.${NC}\n\n"
             exit 0
             ;;
     esac
@@ -115,15 +115,15 @@ if [ "$1" = "--startup" ]; then
 fi
 
 # Interactive Menu
-printf "${CYAN}  [1] কাস্টম ইউজার নাম দিয়ে শেল ও ব্যানার সেট করুন${NC}\n"
-printf "${RED}  [2] ব্যানার ও কাস্টম শেল পার্মানেন্টলি রিমুভ করুন${NC}\n"
-printf "${GRAY}  [0] বেরিয়ে যান${NC}\n"
-printf "${YELLOW}  অপশন বেছে নিন (1/2/0): ${NC}"
+printf "${CYAN}  [1] Set banner and shell with custom username${NC}\n"
+printf "${RED}  [2] Permanently remove banner and custom shell${NC}\n"
+printf "${GRAY}  [0] Exit${NC}\n"
+printf "${YELLOW}  Choose an option (1/2/0): ${NC}"
 read -r menu_opt
 
 case "$menu_opt" in
     2)
-        printf "${RED}  ব্যানার ও কাস্টম শেল পার্মানেন্টলি রিমুভ করতে চান? (y/n): ${NC}"
+        printf "${RED}  Are you sure you want to permanently remove the banner and custom shell? (y/n): ${NC}"
         read -r del_confirm
         case "$del_confirm" in
             y|Y)
@@ -131,21 +131,21 @@ case "$menu_opt" in
                 exit 0
                 ;;
             *)
-                printf "${YELLOW}  [!] বাতিল করা হয়েছে।${NC}\n\n"
+                printf "${YELLOW}  [!] Cancelled.${NC}\n\n"
                 exit 0
                 ;;
         esac
         ;;
     0)
-        printf "${GRAY}  [!] বেরিয়ে যাওয়া হচ্ছে...${NC}\n\n"
+        printf "${GRAY}  [!] Exiting...${NC}\n\n"
         exit 0
         ;;
     1|*)
-        printf "${CYAN}  আপনার কাস্টম ইউজার নাম লিখুন (খালি রাখলে user হবে): ${NC}"
+        printf "${CYAN}  Enter your custom username (leave blank for 'user'): ${NC}"
         read -r custom_user
         [ -z "$custom_user" ] && custom_user="user"
 
-        printf "${YELLOW}  '%s@codexbd' শেল এবং এই ব্যানার পার্মানেন্টলি সেভ করতে চান? (y/n): ${NC}" "$custom_user"
+        printf "${YELLOW}  Permanently save this banner and '%s@codexbd' shell? (y/n): ${NC}" "$custom_user"
         read -r save_confirm
 
         case "$save_confirm" in
@@ -164,15 +164,15 @@ export PS1="\[\033[1;34m\]┌──(\[\033[1;31m\]${custom_user}\[\033[1;32m\]�
 $MARKER_END
 EOF
 
-                printf "${GREEN}  [✓] ব্যানার এবং '%s㉿codexbd' শেল পার্মানেন্টলি সেভ হয়েছে! হোমে যাওয়া হচ্ছে...${NC}\n\n" "$custom_user"
+                printf "${GREEN}  [✓] Banner and '%s㉿codexbd' shell permanently saved! Redirecting to home...${NC}\n\n" "$custom_user"
                 cd "$HOME" || exit 0
                 ;;
             n|N)
-                printf "${RED}  [!] সেভ করা হয়নি। স্ক্রিপ্ট থেকে বেরিয়ে যাওয়া হচ্ছে...${NC}\n\n"
+                printf "${RED}  [!] Not saved. Exiting script...${NC}\n\n"
                 exit 0
                 ;;
             *)
-                printf "${YELLOW}  [!] ভুল ইনপুট! 'y' অথবা 'n' দিন।${NC}\n\n"
+                printf "${YELLOW}  [!] Invalid input! Please enter 'y' or 'n'.${NC}\n\n"
                 exit 1
                 ;;
         esac
