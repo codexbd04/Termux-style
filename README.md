@@ -1,16 +1,10 @@
 # CodexBD Termux Banner
 
-![Platform](https://img.shields.io/badge/Platform-Termux%20(Android)-00FFFF?style=flat-square)
-![Shell](https://img.shields.io/badge/Shell-Bash-03A9F4?style=flat-square)
-![License](https://img.shields.io/badge/License-MIT-00FF7F?style=flat-square)
+Stylish custom Termux banner setup for **Codex BD Cyber Security** by **Khokon Talukdar** (`@d3v1lj0k3r`).
 
-Single-command custom ASCII & Braille banner tool for **Termux** inside one `README.md` file. Copy and run each command box one by one.
+## Quick Install (Single Command)
 
----
-
-## 1. Update & Upgrade Termux
-
-Where to run: `Termux Shell (~ $)`
+Run the following single command in **Termux** to clone and execute `install.sh`:
 
 ```bash
-pkg update -y && pkg upgrade -y
+pkg update -y && pkg install it  bash -y && git clone https://github.com/codexbd04/codexbd-termux-banner.git && cd codexbd-termux-banner && chmod +x install.sh banner.sh && bash install.sh
