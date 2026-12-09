@@ -1,6 +1,6 @@
 #!/data/data/com.termux/files/usr/bin/bash
 
-SUBTITLE="${1:-CODEX BD CYBER SECURITY // SYSTEM ONLINE}"
+SUBTITLE="CODEX BD CYBER SECURITY // SYSTEM ONLINE"
 BANNER_PATH="$HOME/banner.sh"
 ACTIVE_BANNER_FILE="$HOME/.codexbd_selected_banner"
 MARKER_START="# >>> CODEXBD NETHUNTER BANNER & SHELL START <<<"
@@ -248,7 +248,7 @@ LOGO
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⠇⣿⡿⢁⣴⣿⠟⠉⠁⣐⡚⣛⣛⣛⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⡀⣤⣶⣶⣶⣶⣿⣿⣿⣶⣶⣦⣄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣿⣾⣿⣷⣿⠟⣁⣤⣶⣿⠿⠿⠿⠛⢋⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠇⠉⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⣿⠏⣽⣿⠿⣿⠟⠋⠉⠀⠀⠀⠤⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⢟⡵⢁⡠⣸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣼⣿⣴⣿⣣⣾⠿⣶⣶⣾⠿⠿⠿⠷⠖⢨⣿⣿⣿⣿⣿⣿⣿⢿⣻⠵⠋⣴⡿⣱⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣼⣿⣴⣿⣣⣾⠿⣶⣶⣾⠿⠿⠿⠷⠖⢨⣿⣿⣿⣿⣿⣿⣿⢿⣻⡵⠋⣴⡿⣱⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣿⣿⣿⣿⣿⣟⣡⣾⠟⠁⠀⣀⣀⣠⣤⣶⣿⣿⣿⣿⠿⣛⣭⠶⠛⠁⣠⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠟⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡀⣰⣿⣿⣿⣿⣿⣿⣿⡿⠋⠀⠀⠠⡿⠿⠿⠿⠿⠛⢫⣥⡶⠟⠋⠁⣀⡤⢞⣯⣿⣿⣿⣿⣿⣿⣿⣿⠿⠋⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⣾⢟⣾⣿⣿⣿⣿⣿⣿⣿⠟⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠄⢒⣩⣵⣾⣿⣿⣿⣿⣿⣿⡿⠟⠋⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
@@ -579,13 +579,25 @@ LOGO
     printf "${NC}\n"
 }
 
-if [ "$1" = "--startup" ]; then
+is_startup_call() {
+    local arg
+    for arg in "$@"; do
+        if [ "$arg" = "--startup" ]; then
+            return 0
+        fi
+    done
+    return 1
+}
+
+if is_startup_call "$@"; then
     saved_id="1"
-    if [ -n "$2" ]; then
-        saved_id="$2"
-    elif [ -f "$ACTIVE_BANNER_FILE" ]; then
-        saved_id="$(cat "$ACTIVE_BANNER_FILE" 2>/dev/null || echo "1")"
+    if [ -f "$ACTIVE_BANNER_FILE" ]; then
+        saved_id="$(tr -d '[:space:]' < "$ACTIVE_BANNER_FILE" 2>/dev/null)"
     fi
+    case "$saved_id" in
+        1|2|3|4|5|6|7|8|9|10|11) ;;
+        *) saved_id="1" ;;
+    esac
     print_banner_by_id "$saved_id"
     exit 0
 fi
@@ -593,7 +605,6 @@ fi
 clean_bashrc_all() {
     if [ -f "$HOME/.bashrc" ]; then
         sed -i "/$MARKER_START/,/$MARKER_END/d" "$HOME/.bashrc"
-        sed -i '/banner\.sh/d; /CODEXBD/d; /CodexBD/d; /codexbd/d; /CodeX BD/d; /BRAND\s*:/d; /DEV\s*:/d' "$HOME/.bashrc"
     fi
 }
 
@@ -695,9 +706,14 @@ case "$menu_opt" in
 
         case "$save_confirm" in
             y|Y)
-                cp -f "$(realpath "$0" 2>/dev/null || echo "./banner.sh")" "$BANNER_PATH"
-                chmod +x "$BANNER_PATH"
-                echo "$selected_banner" > "$ACTIVE_BANNER_FILE"
+                SOURCE_SCRIPT="$(realpath "$0" 2>/dev/null || echo "$0")"
+                if [ -f "$SOURCE_SCRIPT" ] && [ "$SOURCE_SCRIPT" != "$BANNER_PATH" ]; then
+                    cp -f "$SOURCE_SCRIPT" "$BANNER_PATH"
+                elif [ ! -f "$BANNER_PATH" ] && [ -f "$SOURCE_SCRIPT" ]; then
+                    cp -f "$SOURCE_SCRIPT" "$BANNER_PATH"
+                fi
+                chmod +x "$BANNER_PATH" 2>/dev/null
+                printf "%s\n" "$selected_banner" > "$ACTIVE_BANNER_FILE"
                 touch "$HOME/.bashrc"
                 clean_bashrc_all
 
@@ -705,7 +721,7 @@ case "$menu_opt" in
 
 $MARKER_START
 if [ -f "$BANNER_PATH" ]; then
-    bash "$BANNER_PATH" "$SUBTITLE" "$selected_banner" --startup
+    bash "$BANNER_PATH" --startup
 fi
 export PS1="\[\033[1;34m\]┌──(\[\033[1;31m\]${custom_user}\[\033[1;32m\]㉿\[\033[1;36m\]codexbd\[\033[1;34m\])-[\[\033[1;33m\]\A\[\033[1;34m\]]-[\[\033[1;37m\]\w\[\033[1;34m\]]\n\[\033[1;34m\]└─\[\033[1;31m\]# \[\033[0m\]"
 $MARKER_END
