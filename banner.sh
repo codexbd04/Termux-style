@@ -49,7 +49,7 @@ print_banner_by_id() {
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢿⣄⠀⠀⠀⠀⢠⠊⠀⠀⡾⠀⠣⠐⠆⠛⢣⣶⡜⠻⠋⣶⣷⠙⡟⢱⣶⡎⣃⠰⠗⠘⠀⢱⠀⠀⠑⡄⠀⠀⠀⠀⣠⣿⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢿⣇⠀⠀⠠⠏⠀⠀⠀⡇⡃⢠⠀⠀⠪⠃⣩⡹⣿⣇⣙⣍⢿⡿⢀⣥⡸⠟⠀⠀⠀⢠⢾⢠⠀⠀⠸⡄⠀⠀⣰⡿⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡈⢿⡄⠀⠀⠀⠀⢸⠀⢡⠸⡄⢧⠀⠀⠀⠛⠃⣤⡄⠿⠿⢠⣶⠘⠛⠁⠀⠀⠀⣠⠇⡎⡸⠀⠀⠀⠀⠀⢠⡿⢁⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢿ⓓ⠀⠻⡆⠀⠀⠀⠸⠈⡄⢆⢡⡌⢳⡀⠀⢄⠀⠙⠁⣶⣷⠈⠋⠀⡀⠀⠀⠀⣴⢃⢘⠡⠇⠀⠀⠀⠀⢰⠟⠀⢞⡿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢿⡓⠀⠻⡆⠀⠀⠀⠸⠈⡄⢆⢡⡌⢳⡀⠀⢄⠀⠙⠁⣶⣷⠈⠋⠀⡀⠀⠀⠀⣴⢃⢘⠡⠇⠀⠀⠀⠀⢰⠟⠀⢞⡿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣤⡶⠀⠀⠀⠀⠙⢄⠀⠀⠀⢠⢹⡈⢄⠸⣦⢳⣄⠢⣑⢶⠄⣈⣀⠀⠖⢂⠀⠊⣠⣾⡁⣸⠆⣶⡰⠀⠀⠀⡠⠋⠀⠀⠀⠀⢶⣤⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⢀⣴⠟⠿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢧⠷⡀⠆⡻⠾⣹⣷⣌⠳⣕⣛⣂⣤⣶⡕⢀⣾⣿⠋⡶⠟⣀⣦⠃⠀⠀⠘⠀⠀⠀⠀⠀⠀⠀⣿⠿⣿⣦⣀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⣰⣿⡏⠀⠀⠘⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⣾⢛⣄⠛⣨⠬⠼⢻⣷⣄⠙⠟⠻⠋⣤⣿⠏⣥⠞⢃⠄⣿⠏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠃⠀⠘⢹⣿⣆⠀⠀⠀⠀⠀⠀
@@ -593,7 +593,7 @@ fi
 clean_bashrc_all() {
     if [ -f "$HOME/.bashrc" ]; then
         sed -i "/$MARKER_START/,/$MARKER_END/d" "$HOME/.bashrc"
-        sed -i '/BRAND\s*:/d; /DEV\s*:/d; /^}$/d; /banner\.sh/d; /local /d; /CODEXBD/d; /CodexBD/d; /codexbd/d; /CYBER PORTAL/d; /MOTIVATION/d; /WARNING & DISCLAIMER/d; /No harm or illegal access/d; /Authorized & study use only/d; /Build, defend & keep on/d; /Discipline beats shortcuts/d; /0x07/d; /0x1A/d; /0x2D/d; /0x40/d; /0x53/d; /0x66/d; /0x79/d; /0x8C/d; /0x9F/d' "$HOME/.bashrc"
+        sed -i '/banner\.sh/d; /CODEXBD/d; /CodexBD/d; /codexbd/d; /CodeX BD/d; /BRAND\s*:/d; /DEV\s*:/d' "$HOME/.bashrc"
     fi
 }
 
