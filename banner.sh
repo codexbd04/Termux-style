@@ -3,8 +3,14 @@
 SUBTITLE="CODEX BD CYBER SECURITY // SYSTEM ONLINE"
 BANNER_PATH="$HOME/banner.sh"
 ACTIVE_BANNER_FILE="$HOME/.codexbd_selected_banner"
-MARKER_START="# >>> CODEXBD NETHUNTER BANNER & SHELL START <<<"
-MARKER_END="# <<< CODEXBD NETHUNTER BANNER & SHELL END >>>"
+BANNER_ENABLED_FILE="$HOME/.codexbd_banner_enabled"
+
+MARKER_BANNER_START="# >>> CODEXBD BANNER ONLY START <<<"
+MARKER_BANNER_END="# <<< CODEXBD BANNER ONLY END >>>"
+MARKER_SHELL_START="# >>> CODEXBD SHELL ONLY START <<<"
+MARKER_SHELL_END="# <<< CODEXBD SHELL ONLY END >>>"
+LEGACY_MARKER_START="# >>> CODEXBD NETHUNTER BANNER & SHELL START <<<"
+LEGACY_MARKER_END="# <<< CODEXBD NETHUNTER BANNER & SHELL END >>>"
 
 COLORS_FILE="$HOME/.termux/colors.properties"
 FONT_FILE="$HOME/.termux/font.ttf"
@@ -18,9 +24,9 @@ YELLOW='\033[1;33m'
 RED='\033[1;31m'
 WHITE='\033[1;37m'
 GRAY='\033[0;90m'
+BLUE='\033[1;34m'
 NC='\033[0m'
 
-# Termux-style color aliases
 R="$RED"
 G="$GREEN"
 Y="$YELLOW"
@@ -513,7 +519,7 @@ LOGO
 ⠀⠀⠀⠀⠀⠀⠀⣰⣿⣿⣇⠉⠈⠻⢿⣦⡉⠻⠿⢛⣉⣤⣄⢸⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠋⠀⠀⠀⠀⠀⠀⢠⣾⣿⣿⣿⣿⠿⣓⣤⣌⣙⠻⠟⠋⣠⣾⠟⠁⠈⣠⣿⣿⣧⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⢠⡿⠟⠿⣿⣿⣷⣶⣶⣶⣿⣿⣿⣿⣿⣿⣿⡿⢿⣿⣿⣿⣿⣿⣿⡿⠋⠀⠀⠀⠀⠀⠀⠀⠀⠸⣿⣿⣿⣿⠃⢸⣿⣿⣿⣿⣿⣿⣿⣷⣶⣶⣶⣿⣿⡿⠟⢿⣇⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠈⠀⠀⠀⠈⠙⠿⣿⣄⠙⠛⠿⠿⠿⠿⠟⠋⢀⡌⢿⣿⣿⣿⡟⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠙⢿⡇⠀⣄⠉⠛⠿⠿⠿⠿⠟⠛⢁⣾⡿⠛⠉⠀⠀⠀⠈⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠙⠀⠀⠀⠀⠀⠀⠀⠀⠉⠀⠈⢻⡿⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠃⠀⠈⠁⠀⠀⠀⠀⠀⠀⠀⠊⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠙⠀⠀⠀⠀⠀⠀⠀⠀⠉⠀⠈⢻⡿⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠃⠀⠈⠁⠀⠀⠀⠀⠀⠀⠀⠊⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡀⠀⠀⠀⠀⠀⠀⠀⠰⣶⣶⠿⠟⠓⠀⠀⠀⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠚⠛⠿⣷⣶⡶⠀⠀⠀⠀⠀⠀⠀⠀⣀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⣿⣖⠀⠀⠀⠀⠀⠀⠀⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠁⠀⠀⠀⠀⠀⠀⢐⣿⠇⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀
@@ -600,7 +606,7 @@ LOGO
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡇⠀⠈⢻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠟⠁⣠⠙⠲⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣠⠴⠖⠋⠀⣴⡀⠀⠙⢿⣿⣿⣶⣶⣾⣿⣿⠟⠁⠀⣰⣿⠀⠀⠀⠙⠲⣄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡴⠋⠁⠀⠀⠀⠀⠀⣿⣿⡄⠀⠀⠙⢿⣿⣿⣿⠟⠁⠀⠀⣴⣿⣿⡀⠀⠀⠀⠀⠀⠱⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣴⠏⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⡄⠀⠀⠀⠈⠉⠀⠀⠀⢀⣾⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⢳⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣴⠏⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⡄⠀⠀⠀⠈⠉⠀⠀⠀⢀⣾⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⢳⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⠞⠁⠀⠀⠀⠀⠀⠀⠀⠀⢀⣿⣿⣿⣿⣶⣶⣦⣄⠀⠀⠀⢀⣾⣿⣿⣿⣿⠇⠀⠀⠀⠀⠀⠀⠀⢣⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡴⠛⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣾⣿⣿⣿⣿⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠈⢧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⠯⠤⠤⠤⣶⡶⠖⠀⠀⠀⠀⠀⠀⠀⠈⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠳⣄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
@@ -795,10 +801,6 @@ LOGO
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠊⠀⠀⠀⠀⠀⠀⠀⢀⠀⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 LOGO
             ;;
         11|*)
@@ -856,15 +858,12 @@ LOGO
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⠥⠇⠀⠀⠀⠀⠀⠀⠀⠀⠸⠬⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 LOGO
             ;;
     esac
     printf "${NC}\n"
 }
 
-# --- Termux-style Functions ---
 futuristic_loader() {
   local label="$1"
   local frames=("⠋" "⠙" "⠹" "⠸" "⠼" "⠴" "⠦" "⠧" "⠇" "⠏")
@@ -1109,29 +1108,7 @@ stylish_font_menu() {
   done
 }
 
-termux_style_menu() {
-  while true; do
-    codex_ascii_banner
-    echo ""
-    echo -e " ${C}  [1] Background Colors (150 Themes + HEX)${RST}"
-    echo -e " ${M}  [2] Stylish Fonts (105 Fonts + Local)${RST}"
-    echo -e " ${GRAY}  [0] Back to Main Menu${RST}"
-    echo ""
-    read -rp "$(echo -e " $(in_script_prompt)")" style_opt
-
-    case "${style_opt,,}" in
-      1) background_color_menu ;;
-      2) stylish_font_menu ;;
-      0|b|back) return ;;
-      *)
-        echo -e " ${R}[ERR]${RST} Invalid option."
-        read -rp " Press Enter..."
-        ;;
-    esac
-  done
-}
-
-# --- Startup & Main Menu ---
+# --- Strictly Isolated Banner & Shell Functions ---
 is_startup_call() {
     local arg
     for arg in "$@"; do
@@ -1142,7 +1119,133 @@ is_startup_call() {
     return 1
 }
 
+ensure_banner_script_installed() {
+    local src_script
+    src_script="$(realpath "$0" 2>/dev/null || echo "$0")"
+    if [ -f "$src_script" ] && [ "$src_script" != "$BANNER_PATH" ]; then
+        cp -f "$src_script" "$BANNER_PATH"
+    fi
+    chmod +x "$BANNER_PATH" 2>/dev/null
+}
+
+clean_banner_only_from_bashrc() {
+    if [ -f "$HOME/.bashrc" ]; then
+        sed -i "/$MARKER_BANNER_START/,/$MARKER_BANNER_END/d" "$HOME/.bashrc"
+        sed -i "/$LEGACY_MARKER_START/,/$LEGACY_MARKER_END/d" "$HOME/.bashrc"
+    fi
+}
+
+clean_shell_only_from_bashrc() {
+    if [ -f "$HOME/.bashrc" ]; then
+        sed -i "/$MARKER_SHELL_START/,/$MARKER_SHELL_END/d" "$HOME/.bashrc"
+        sed -i "/$LEGACY_MARKER_START/,/$LEGACY_MARKER_END/d" "$HOME/.bashrc"
+    fi
+}
+
+# Sets ONLY the banner block in ~/.bashrc without touching PS1 or shell prompt
+set_banner_only() {
+    printf "\n${YELLOW}  --- Select a Banner (1 - 11) ---${NC}\n"
+    printf "${CYAN}   [1] Banner 1 (Default)    [7] Banner 7${NC}\n"
+    printf "${CYAN}   [2] Banner 2              [8] Banner 8${NC}\n"
+    printf "${CYAN}   [3] Banner 3              [9] Banner 9${NC}\n"
+    printf "${CYAN}   [4] Banner 4             [10] Banner 10${NC}\n"
+    printf "${CYAN}   [5] Banner 5             [11] Banner 11${NC}\n"
+    printf "${CYAN}   [6] Banner 6${NC}\n"
+    printf "${YELLOW}  Choose banner (1-11, default 1): ${NC}"
+    read -r banner_choice
+    case "$banner_choice" in
+        1|2|3|4|5|6|7|8|9|10|11) selected_banner="$banner_choice" ;;
+        *) selected_banner="1" ;;
+    esac
+
+    print_banner_by_id "$selected_banner"
+    printf "${YELLOW}  Save ONLY Banner %s? (y/n): ${NC}" "$selected_banner"
+    read -r confirm_b
+    case "$confirm_b" in
+        y|Y)
+            ensure_banner_script_installed
+            printf "%s\n" "$selected_banner" > "$ACTIVE_BANNER_FILE"
+            printf "1\n" > "$BANNER_ENABLED_FILE"
+            touch "$HOME/.bashrc"
+            clean_banner_only_from_bashrc
+
+            cat << EOF >> "$HOME/.bashrc"
+
+$MARKER_BANNER_START
+if [ -f "$BANNER_PATH" ] && [ -f "$BANNER_ENABLED_FILE" ]; then
+    bash "$BANNER_PATH" --startup
+fi
+$MARKER_BANNER_END
+EOF
+            printf "${GREEN}  [✓] Only Banner %s set! Shell prompt was NOT changed.${NC}\n\n" "$selected_banner"
+            cd "$HOME" || exit 0
+            exec bash -l
+            ;;
+        *)
+            printf "${RED}  [!] Banner setup cancelled. Nothing changed.${NC}\n\n"
+            exit 0
+            ;;
+    esac
+}
+
+# Sets ONLY the custom shell prompt block in ~/.bashrc without touching banner
+set_custom_shell_prompt() {
+    printf "\n${YELLOW}  --- Set Custom Shell Prompt ---${NC}\n"
+    printf "${CYAN}  Enter username for 'user㉿codexbd' (leave blank for 'user'): ${NC}"
+    read -r custom_user
+    [ -z "$custom_user" ] && custom_user="user"
+
+    printf "${YELLOW}  Save ONLY custom shell prompt '%s㉿codexbd'? (y/n): ${NC}" "$custom_user"
+    read -r confirm_s
+    case "$confirm_s" in
+        y|Y)
+            ensure_banner_script_installed
+            touch "$HOME/.bashrc"
+            clean_shell_only_from_bashrc
+
+            cat << EOF >> "$HOME/.bashrc"
+
+$MARKER_SHELL_START
+export PS1="\[\033[1;34m\]┌──(\[\033[1;31m\]${custom_user}\[\033[1;32m\]㉿\[\033[1;36m\]codexbd\[\033[1;34m\])-[\[\033[1;33m\]\A\[\033[1;34m\]]-[\[\033[1;37m\]\w\[\033[1;34m\]]\n\[\033[1;34m\]└─\[\033[1;31m\]# \[\033[0m\]"
+$MARKER_SHELL_END
+EOF
+            printf "${GREEN}  [✓] Only shell prompt '%s㉿codexbd' set! Banner was NOT changed.${NC}\n\n" "$custom_user"
+            cd "$HOME" || exit 0
+            exec bash -l
+            ;;
+        *)
+            printf "${RED}  [!] Shell prompt setup cancelled. Nothing changed.${NC}\n\n"
+            exit 0
+            ;;
+    esac
+}
+
+remove_all_customizations() {
+    printf "\n${RED}  ============================================================${NC}\n"
+    printf "${RED}  Remove Banner, Shell Prompt, Colors & Font? (y/n): ${NC}"
+    read -r confirm_all
+    case "$confirm_all" in
+        y|Y)
+            clean_banner_only_from_bashrc
+            clean_shell_only_from_bashrc
+            rm -f "$ACTIVE_BANNER_FILE" "$BANNER_ENABLED_FILE" "$COLORS_FILE" "$FONT_FILE" "$HOME/.hushlogin"
+            unset PROMPT_COMMAND
+            export PS1='\033[1;32m\u@\h\033[0m:\033[1;34m\w\033[0m\$ '
+            termux-reload-settings 2>/dev/null || true
+            printf "${GREEN}  [✓] Removed: Banner, Shell Prompt, Colors & Font!${NC}\n\n"
+            cd "$HOME" || exit 0
+            exec bash -l
+            ;;
+        *)
+            printf "${YELLOW}  [!] Remove All cancelled.${NC}\n\n"
+            ;;
+    esac
+}
+
 if is_startup_call "$@"; then
+    if [ ! -f "$BANNER_ENABLED_FILE" ]; then
+        exit 0
+    fi
     saved_id="1"
     if [ -f "$ACTIVE_BANNER_FILE" ]; then
         saved_id="$(tr -d '[:space:]' < "$ACTIVE_BANNER_FILE" 2>/dev/null)"
@@ -1153,37 +1256,6 @@ if is_startup_call "$@"; then
     esac
     print_banner_by_id "$saved_id"
     exit 0
-fi
-
-clean_bashrc_all() {
-    if [ -f "$HOME/.bashrc" ]; then
-        sed -i "/$MARKER_START/,/$MARKER_END/d" "$HOME/.bashrc"
-    fi
-}
-
-delete_permanent() {
-    clean_bashrc_all
-    rm -f "$HOME/.hushlogin" "$HOME/banner.sh" "$ACTIVE_BANNER_FILE"
-    unset PROMPT_COMMAND
-    export PS1='\033[1;32m\u@\h\033[0m:\033[1;34m\w\033[0m\$ '
-    printf "${GREEN}  [✓] Banner and custom shell permanently removed!${NC}\n\n"
-    cd "$HOME" || exit 0
-    exec bash -l
-}
-
-if [ "$1" = "--delete" ] || [ "$1" = "delete" ]; then
-    print_banner_by_id "1"
-    printf "${YELLOW}  Permanently remove banner and custom shell? (y/n): ${NC}"
-    read -r del_choice
-    case "$del_choice" in
-        y|Y)
-            delete_permanent
-            ;;
-        *)
-            printf "${RED}  [!] Removal cancelled.${NC}\n\n"
-            exit 0
-            ;;
-    esac
 fi
 
 print_banner_by_id "1"
@@ -1199,106 +1271,28 @@ printf "${WHITE}  Date & Time  : ${CYAN}%s${NC}\n" "$(date '+%a, %d %b %Y | %I:%
 printf "${GREEN}  ============================================================${NC}\n"
 echo ""
 
-printf "${CYAN}  [1] Set banner and shell${NC}\n"
-printf "${RED}  [2] Permanently remove banner and custom shell${NC}\n"
-printf "${PURPLE}  [3] Termux-style (150 Colors & 105 Fonts)${NC}\n"
-printf "${GRAY}  [0] Exit${NC}\n"
-printf "${YELLOW}  Choose an option (1/2/3/0): ${NC}"
+printf "${CYAN}   [1] Banner            ${GRAY}--> ${WHITE}11 ASCII Banners${NC}\n"
+printf "${GREEN}   [2] Shell Prompt      ${GRAY}--> ${WHITE}Custom user㉿codexbd${NC}\n"
+printf "${BLUE}   [3] Background Color  ${GRAY}--> ${WHITE}150 Themes + HEX${NC}\n"
+printf "${PURPLE}   [4] Font              ${GRAY}--> ${WHITE}105 Fonts + Local TTF${NC}\n"
+printf "${RED}   [5] Remove All        ${GRAY}--> ${WHITE}Banner, Shell, Color & Font${NC}\n"
+printf "${GRAY}   [0] Exit              ${GRAY}--> ${WHITE}Close Menu${NC}\n"
+echo ""
+printf "${YELLOW}  Select an option [1-5 / 0]: ${NC}"
 read -r menu_opt
 
 case "$menu_opt" in
-    3)
-        termux_style_menu
-        ;;
-    2)
-        printf "${RED}  Are you sure you want to permanently remove banner and custom shell? (y/n): ${NC}"
-        read -r del_confirm
-        case "$del_confirm" in
-            y|Y)
-                delete_permanent
-                ;;
-            *)
-                printf "${YELLOW}  [!] Cancelled.${NC}\n\n"
-                exit 0
-                ;;
-        esac
-        ;;
+    1) set_banner_only ;;
+    2) set_custom_shell_prompt ;;
+    3) background_color_menu ;;
+    4) stylish_font_menu ;;
+    5) remove_all_customizations ;;
     0)
         printf "${GRAY}  [!] Exiting...${NC}\n\n"
         exit 0
         ;;
-    1)
-        printf "\n${YELLOW}  --- Select a Banner ---${NC}\n"
-        printf "${CYAN}   [1] Banner 1 (Default)${NC}\n"
-        printf "${CYAN}   [2] Banner 2${NC}\n"
-        printf "${CYAN}   [3] Banner 3${NC}\n"
-        printf "${CYAN}   [4] Banner 4${NC}\n"
-        printf "${CYAN}   [5] Banner 5${NC}\n"
-        printf "${CYAN}   [6] Banner 6${NC}\n"
-        printf "${CYAN}   [7] Banner 7${NC}\n"
-        printf "${CYAN}   [8] Banner 8${NC}\n"
-        printf "${CYAN}   [9] Banner 9${NC}\n"
-        printf "${CYAN}  [10] Banner 10${NC}\n"
-        printf "${CYAN}  [11] Banner 11${NC}\n"
-        printf "${YELLOW}  Choose banner (1-11, default 1): ${NC}"
-        read -r banner_choice
-        case "$banner_choice" in
-            1|2|3|4|5|6|7|8|9|10|11)
-                selected_banner="$banner_choice"
-                ;;
-            *)
-                selected_banner="1"
-                ;;
-        esac
-
-        print_banner_by_id "$selected_banner"
-        printf "${GREEN}  Selected: Banner %s${NC}\n\n" "$selected_banner"
-
-        printf "${CYAN}  Enter your custom username (leave blank for 'user'): ${NC}"
-        read -r custom_user
-        [ -z "$custom_user" ] && custom_user="user"
-
-        printf "${YELLOW}  Permanently save Banner %s and '%s㉿codexbd' shell? (y/n): ${NC}" "$selected_banner" "$custom_user"
-        read -r save_confirm
-
-        case "$save_confirm" in
-            y|Y)
-                SOURCE_SCRIPT="$(realpath "$0" 2>/dev/null || echo "$0")"
-                if [ -f "$SOURCE_SCRIPT" ] && [ "$SOURCE_SCRIPT" != "$BANNER_PATH" ]; then
-                    cp -f "$SOURCE_SCRIPT" "$BANNER_PATH"
-                elif [ ! -f "$BANNER_PATH" ] && [ -f "$SOURCE_SCRIPT" ]; then
-                    cp -f "$SOURCE_SCRIPT" "$BANNER_PATH"
-                fi
-                chmod +x "$BANNER_PATH" 2>/dev/null
-                printf "%s\n" "$selected_banner" > "$ACTIVE_BANNER_FILE"
-                touch "$HOME/.bashrc"
-                clean_bashrc_all
-
-                cat << EOF >> "$HOME/.bashrc"
-
-$MARKER_START
-if [ -f "$BANNER_PATH" ]; then
-    bash "$BANNER_PATH" --startup
-fi
-export PS1="\[\033[1;34m\]┌──(\[\033[1;31m\]${custom_user}\[\033[1;32m\]㉿\[\033[1;36m\]codexbd\[\033[1;34m\])-[\[\033[1;33m\]\A\[\033[1;34m\]]-[\[\033[1;37m\]\w\[\033[1;34m\]]\n\[\033[1;34m\]└─\[\033[1;31m\]# \[\033[0m\]"
-$MARKER_END
-EOF
-
-                cd "$HOME" || exit 0
-                exec bash -l
-                ;;
-            n|N)
-                printf "${RED}  [!] Not saved. Exiting...${NC}\n\n"
-                exit 0
-                ;;
-            *)
-                printf "${YELLOW}  [!] Invalid input! Use 'y' or 'n'.${NC}\n\n"
-                exit 1
-                ;;
-        esac
-        ;;
     *)
-        printf "${YELLOW}  [!] Invalid option! Use 1, 2, 3, or 0.${NC}\n\n"
+        printf "${YELLOW}  [!] Invalid option! Choose 1-5 or 0.${NC}\n\n"
         exit 1
         ;;
 esac
