@@ -1,35 +1,29 @@
 #!/data/data/com.termux/files/usr/bin/bash
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SRC_BANNER="$SCRIPT_DIR/banner.sh"
-DEST_BANNER="$HOME/banner.sh"
-MARKER_START="# >>> CODEXBD NETHUNTER BANNER & SHELL START <<<"
-MARKER_END="# <<< CODEXBD NETHUNTER BANNER & SHELL END >>>"
+GITHUB_USER="codexbd04"
+REPO_NAME="Termux-style"
+BRANCH="main"
 
-if [ ! -f "$SRC_BANNER" ]; then
-    echo "[!] Error: banner.sh not found in $SCRIPT_DIR"
+RAW_BASE="https://raw.githubusercontent.com/${GITHUB_USER}/${REPO_NAME}/${BRANCH}"
+BANNER_DEST="$HOME/banner.sh"
+FONTS_DIR="$HOME/.termux/fonts"
+
+echo "[*] Installing required packages..."
+pkg update -y && pkg install -y curl ncurses-utils
+
+echo "[*] Preparing Termux directories..."
+mkdir -p "$HOME/.termux" "$FONTS_DIR"
+
+echo "[*] Downloading latest banner.sh from ${REPO_NAME}..."
+if curl -fsSL "${RAW_BASE}/banner.sh" -o "${BANNER_DEST}.tmp"; then
+    mv -f "${BANNER_DEST}.tmp" "$BANNER_DEST"
+    chmod +x "$BANNER_DEST"
+    echo "[✓] banner.sh installed successfully!"
+else
+    rm -f "${BANNER_DEST}.tmp"
+    echo "[!] Download failed. Check your connection or repository URL."
     exit 1
 fi
 
-chmod +x "$SRC_BANNER"
-
-case "${1:-menu}" in
-    remove|-r|--remove|uninstall|-u)
-        if [ -f "$HOME/.bashrc" ]; then
-            sed -i "/$MARKER_START/,/$MARKER_END/d" "$HOME/.bashrc"
-            sed -i '/banner\.sh/d' "$HOME/.bashrc"
-            sed -i '/CodexBD/d' "$HOME/.bashrc"
-            sed -i '/codexbd/d' "$HOME/.bashrc"
-            sed -i '/CYBER PORTAL/d' "$HOME/.bashrc"
-        fi
-        rm -f "$HOME/.hushlogin" "$DEST_BANNER"
-        unset PROMPT_COMMAND
-        export PS1='\033[1;32m\u@\h\033[0m:\033[1;34m\w\033[0m\$ '
-        echo "[✓] Removed banner and custom shell cleanly."
-        cd "$HOME" || exit 0
-        exec bash
-        ;;
-    *)
-        bash "$SRC_BANNER" "${2:-CODEX BD CYBER SECURITY // SYSTEM ONLINE}"
-        ;;
-esac
+echo "[*] Launching Termux-style..."
+exec bash "$BANNER_DEST"
