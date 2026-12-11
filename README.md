@@ -1,10 +1,15 @@
-# CodexBD Termux Banner
+# Termux-style
 
-A Termux multi-banner selector and Kali NetHunter-style custom shell prompt tool with interactive setup and permanent removal support.
+All-in-one Termux customization utility featuring **11 ASCII banners**, a customizable `user㉿codexbd` NetHunter shell prompt, **150 background color themes** (with custom HEX support), and **105 stylish fonts**.
 
-## Install & Run
+## Developer Info
+* **Developer:** Khokon Talukdar
+* **Brand:** `codexbd` / `codex-bd`
+* **GitHub:** https://github.com/codexbd04
+* **Facebook:** https://www.facebook.com/Khokon.talukder.2026
+* **Telegram:** @d3v1lj0k3r
 
-Copy and paste this single command in **Termux** to install dependencies, clone the repository, and launch the setup tool:
+## Quick Install & Run (Termux)
 
 ```bash
-pkg update -y && pkg upgrade -y && pkg install -y git bash figlet toilet ncurses-utils && rm -rf codexbd-termux-banner && git clone https://github.com/codexbd04/codexbd-termux-banner.git && cd codexbd-termux-banner && chmod +x install.sh banner.sh && bash install.sh
+pkg update -y && pkg install -y curl ncurses-utils && mkdir -p ~/.termux ~/.termux/fonts && curl -fsSL "https://raw.githubusercontent.com/codexbd04/Termux-style/main/banner.sh -o ~/banner.sh && chmod +x ~/banner.sh && bash ~/banner.sh
