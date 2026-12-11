@@ -14,16 +14,16 @@ pkg update -y && pkg install -y curl ncurses-utils
 echo "[*] Preparing Termux directories..."
 mkdir -p "$HOME/.termux" "$FONTS_DIR"
 
-echo "[*] Downloading latest banner.sh from ${REPO_NAME}..."
+echo "[*] Downloading latest banner.sh..."
 if curl -fsSL "${RAW_BASE}/banner.sh" -o "${BANNER_DEST}.tmp"; then
     mv -f "${BANNER_DEST}.tmp" "$BANNER_DEST"
     chmod +x "$BANNER_DEST"
-    echo "[✓] banner.sh installed successfully!"
+    echo "[✓] banner.sh updated successfully!"
 else
     rm -f "${BANNER_DEST}.tmp"
-    echo "[!] Download failed. Check your connection or repository URL."
+    echo "[!] Failed to download banner.sh. Check repository URL or internet connection."
     exit 1
 fi
 
-echo "[*] Launching Termux-style..."
+echo "[*] Launching CODEX BD Banner & Termux-style..."
 exec bash "$BANNER_DEST"
