@@ -1,0 +1,10 @@
+
+---
+
+### ৪. `.gitignore`
+
+```gitignore
+*.ttf
+*.bak
+*.tmp
+.DS_Store
